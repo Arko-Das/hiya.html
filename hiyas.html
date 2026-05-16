@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Congrats Hiya!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #0f0c29;
+            background: linear-gradient(to bottom, #24243e, #302b63, #0f0c29);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            transition: background 1s ease;
+        }
+
+        /* Glassmorphism Card from First Box */
+        #mainCard {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 3.5rem;
+            border-radius: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            animation: float 3s ease-in-out infinite;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        h1 {
+            color: #00d2ff;
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+        }
+
+        .gpa-text {
+            color: #ffffff;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .gpa-badge {
+            font-weight: bold;
+            color: #ff0076;
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 30px;
+        }
+
+        /* The Gift Button */
+        #giftBtn {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        /* Massive Ice Cream Reveal */
+        #iceCreamContainer {
+            display: none;
+            text-align: center;
+            z-index: 30;
+        }
+
+        .ice-cream {
+            font-size: 180px; /* Massive size! */
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: block;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+        }
+
+        .gift-msg {
+            color: #4ecdc4;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-top: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            animation: slideUp 1s ease;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 107, 107, 0); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainCard">
+        <h1>Congrats Hiya(my পিচ্চি কালের বন্ধু)! 🌟</h1>
+        <p class="gpa-text">অনেক ভন্ডামির ভিতর দিয়ে, পড়ি না পড়ি না বলে ভান করে অবশেষে পেয়ে গেলি।বিশাল ভালো একজন ডাক্তার হ্য়ে আমাকে রিলস না পাঠিয়ে টাকা পাঠা। 😁 </p>
+        <span class="gpa-badge">🏆 GPA 5.00 🏆</span>
+        <button id="giftBtn" onclick="showIceCream()">Get Your Gift! 🎁</button>
+    </div>
+
+    <div id="iceCreamContainer">
+        <span class="ice-cream">🍦</span>
+        <div class="gift-msg">এই নে খা।  😋<br>
+            <span style="font-size: 1.2rem; color: #feca57; display: block; margin-top: 10px;">
+                পরে ট্রিট দিতে ভুলিস নে জেনো!
+            </span>
+        </div>
+    </div>
+
+    <script>
+        function showIceCream() {
+            // Hide the card with a fade-out
+            const card = document.getElementById('mainCard');
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.8)';
+            
+            setTimeout(() => {
+                card.style.display = 'none';
+                
+                // Show Ice Cream
+                const container = document.getElementById('iceCreamContainer');
+                container.style.display = 'block';
+                
+                // Flashy Background Change
+                document.body.style.background = "radial-gradient(circle, #ff9ff3, #4b0082)";
+                
+                // Explosion of Sparkles
+                for(let i=0; i<80; i++) {
+                    createSparkle();
+                }
+            }, 500);
+        }
+
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            
+            const colors = ['#00d2ff', '#ff0076', '#f2d74e', '#4ecdc4', '#ffffff'];
+            sparkle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.body.appendChild(sparkle);
+            
+            const destinationX = (Math.random() - 0.5) * 400;
+            const destinationY = (Math.random() - 0.5) * 400;
+
+            sparkle.animate([
+                { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+                { transform: `translate(${destinationX}px, ${destinationY}px) scale(0)`, opacity: 0 }
+            ], {
+                duration: 1000 + Math.random() * 1000,
+                easing: 'cubic-bezier(0, .9, .57, 1)',
+                fill: 'forwards'
+            });
+
+            setTimeout(() => sparkle.remove(), 2000);
+        }
+    </script>
+</body>
+</html>
